@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 import anthropic
@@ -134,10 +135,9 @@ def main() -> None:
     args = parser.parse_args()
     AUTO_YES = args.yes
 
-    try:
-        client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
-    except TypeError:
+    if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Set ANTHROPIC_API_KEY to your Claude API key. See README.md.")
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
     runner = client.beta.messages.tool_runner(
         model="claude-opus-5-5",
         max_tokens=16000,

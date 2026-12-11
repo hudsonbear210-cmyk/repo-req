@@ -1,6 +1,6 @@
 # Classroom grades agent
 
-An AI agent (run through your FreeLLMAPI server) that reads your grades from Google Classroom, writes them
+An AI agent (Claude) that reads your grades from Google Classroom, writes them
 into a Google Doc, and shares or turns in that doc.
 
 ## Setup
@@ -24,18 +24,11 @@ into a Google Doc, and shares or turns in that doc.
    - Under "Credentials", create an **OAuth client ID** of type **Desktop app**,
      download the JSON and save it here as `credentials.json`.
 
-3. **FreeLLMAPI:** start your FreeLLMAPI server, then set your key (PowerShell):
+3. **Claude API key:** create one at console.anthropic.com, then set it (PowerShell):
 
    ```
-   $env:FREELLMAPI_KEY = "freellmapi-..."
-   # optional:
-   $env:FREELLMAPI_BASE_URL = "http://localhost:3001/v1"   # the default
-   $env:FREELLMAPI_MODEL = "auto"                          # or a specific model id
+   $env:ANTHROPIC_API_KEY = "sk-ant-..."
    ```
-
-   If the agent gets lost partway through, pin a strong model that handles
-   tool calls well instead of `auto`. `auto` can switch models when one hits
-   its free daily limit, and results get worse late in the day.
 
 ## Run
 
